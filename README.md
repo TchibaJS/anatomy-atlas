@@ -12,7 +12,7 @@ The site is large because it contains detailed 3D anatomy. Allow time for the fi
 
 ## Model attribution
 
-Female model sources and transformation notes are in [MODEL-CREDITS.md](MODEL-CREDITS.md). Review all source terms, including male anatomy source terms, before making the site public.
+Model sources, licenses, and transformation notes are in [MODEL-CREDITS.md](MODEL-CREDITS.md). The published site includes a bilingual credits page linked from **About**. The original ZIP files for seven Open3DModel packs were not retained, so the source identification for those packs rests on matching archive names and catalogue geometry counts.
 
 ## Updating from the editable project
 

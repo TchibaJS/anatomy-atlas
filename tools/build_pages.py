@@ -62,6 +62,7 @@ def main():
     subprocess.run([sys.executable, str(ROOT / 'Tools and documentation' / 'tools' / 'export_standalone.py'), '--working'], cwd=ROOT, check=True)
     SITE.mkdir(exist_ok=True)
     shutil.move(str(ROOT / 'Current project' / 'index.html'), str(SITE / 'index.html'))
+    shutil.copy2(ROOT / 'model-credits.html', SITE / 'model-credits.html')
     print(f'Site ready: {SITE / "index.html"}', flush=True)
 
 

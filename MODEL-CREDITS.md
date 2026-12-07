@@ -2,9 +2,31 @@
 
 ## Male anatomy sources
 
+### Brain atlas
+
+The original v5 atlas credits [Brain Atlas](https://ssrpw2.github.io/brain-atlas/) (`brain-atlas-main.zip`) as an adaptation of [BodyParts3D](https://lifesciencedb.jp/bp3d/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Required database credit: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International". Its 89 selected meshes were converted to GLB, scaled and aligned for display, and made selectable. The source page and [BodyParts3D license statement](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) should accompany the adapted model.
+
+### Organ atlas
+
 The male organ model was converted from `Z-Anatomy.zip` in the [Z-Anatomy human model repository](https://github.com/Z-Anatomy/Models-of-human-anatomy). Z-Anatomy credits Gauthier Kervyn, Marcin Zielinski, and Kousaku Okubo / BodyParts3D, and states that its content is under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The atlas converts the source geometry into a browser-viewable GLB and groups structures by system.
 
-The exact repository and license records for the separate brain, skull, limb, hand, and skeleton archives have not yet been confirmed. Review those records before publicly publishing the repository or site.
+The original v5 atlas attribution also identifies kidney meshes credited to Lissie Cowley under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Those meshes should be treated as noncommercial unless separately cleared.
+
+### Other male models
+
+The seven remaining archives correspond to [Open3DModel](https://anatomytool.org/open3dmodel), a project based on BodyParts3D and Z-Anatomy. The upper-limb and lower-limb entries in the preserved catalogue have **1,368,260** and **1,302,531** triangles respectively, matching an independent inspection of those Open3DModel packs. The other archive names match the published Open3DModel pack titles. Original ZIP files were not retained, so exact binary identity cannot be verified. The published item records identify CC BY-SA licensing; preserve the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) terms and credits for these model adaptations.
+
+| Atlas model | Preserved archive name | Source record |
+| --- | --- | --- |
+| Colored skull base | `colored-skull-base-blender.zip` | [Open3DModel – Coloured skull base](https://edusources.nl/en/materials/oai:anatomytool.org:63928) |
+| Exploded skull | `exploded-view-skull-blender.zip` | [Open3DModel – Exploded view skull](https://edusources.nl/en/materials/oai:anatomytool.org:63926) |
+| Hand | `hand-blender.zip` | [Open3DModel – Hand and wrist](https://anatomytool.org/open3dmodel) |
+| Lower limb | `lower-limb-blender.zip` | [Open3DModel – Lower limb](https://anatomytool.org/content/open3dmodel-lower-limb-english-labels) |
+| Colored skull | `overview-colored-skull-blender.zip` | [Open3DModel – Coloured skull](https://edusources.nl/en/materials/oai:anatomytool.org:63899) |
+| Skeleton | `overview-skeleton-blender.zip` | [Open3DModel – Skeleton](https://edusources.nl/en/materials/oai:anatomytool.org:63902) |
+| Upper limb | `upper-limb-blender.zip` | [Open3DModel – Upper limb](https://anatomytool.org/content/open3dmodel-upper-limb-english-labels) |
+
+Credits in the source records: Open3D Project; Jan Kooloos, Marco DeRuiter, George J.R. Maat, Andreas Herrler, Matty Spinder, Ronald Bleys, Eungyeol Lee, Emily Fong, Emily Lowes, Daniël Jansma, and contributors, as applicable to each pack. See the linked item records for each model's full roster. This atlas converted the supplied Blender anatomy to GLB with selectable structure metadata, layer views, and display alignment. The source geometry remains under its source license. The converted GLBs contain embedded images and textures; the Open3DModel texture rights need separate confirmation before any commercial use. Treat this release as noncommercial educational use.
 
 ## Female anatomy sources
 

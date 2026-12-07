@@ -90,6 +90,11 @@ def main():
             code = code[:start] + '    const data=await window.FORMA_EMBEDDED.assetBytes(entry.url);\n' + code[end:]
         data['modules'][name] = base64.b64encode(code.encode('utf-8')).decode('ascii')
     prefix = html[:match.start()]
+    credits_link = '<p><a href="model-credits.html" target="_blank" rel="noopener">Model credits / Crédits des modèles ↗</a></p>'
+    about_end = '<div class="dialog-feature">Drag to orbit'
+    if prefix.count(about_end) != 1:
+        raise ValueError('About panel credit link location not found')
+    prefix = prefix.replace(about_end, credits_link + about_end, 1)
     with OUTPUT.open('w', encoding='utf-8', newline='\n') as out:
         out.write(prefix)
         out.write('<script type="application/json" id="forma-package">')
