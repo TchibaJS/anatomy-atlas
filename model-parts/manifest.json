@@ -1,0 +1,29 @@
+[
+  {
+    "name": "female-reference-hra-v1-10.glb",
+    "sha256": "1730c1e4aa988f0bdde3c0c5664dce834fac118759b8eeea126ac7e242e0cb3b",
+    "pieces": [
+      "female-reference-hra-v1-10.glb.gz.part00",
+      "female-reference-hra-v1-10.glb.gz.part01",
+      "female-reference-hra-v1-10.glb.gz.part02",
+      "female-reference-hra-v1-10.glb.gz.part03",
+      "female-reference-hra-v1-10.glb.gz.part04"
+    ]
+  },
+  {
+    "name": "female-supplement.glb",
+    "sha256": "17b6b93ddff17d5ed574ac761712bc72487cd4ba9845c49a4a60defe0b6d9ae8",
+    "pieces": [
+      "female-supplement.glb.gz.part00",
+      "female-supplement.glb.gz.part01",
+      "female-supplement.glb.gz.part02"
+    ]
+  },
+  {
+    "name": "female-bones-right.glb",
+    "sha256": "dc728fcc9eb1f049f90cbb6736d0702b104c1e4a408e28911da9a7d380134366",
+    "pieces": [
+      "female-bones-right.glb.gz.part00"
+    ]
+  }
+]
