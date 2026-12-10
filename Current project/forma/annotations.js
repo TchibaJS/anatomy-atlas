@@ -36,18 +36,17 @@ export function createAnnotations({body,layers,camera,host,getLayer,getFocus,onS
  }
  function update(){
   if(document.body.classList.contains('quiz-mode')){container.style.visibility='hidden';host.dataset.visibleTags='0';return;}container.style.visibility='';
-  const active=getFocus(),display=document.body.classList.contains('display-mode');
+  const active=getFocus();
   if((active?.id||'')!==focusedId){refresh();focusedId=active?.id||'';if(active)tags.unshift(addTag({id:active.id,center:active.center.clone()},true));}
   const width=host.clientWidth,height=host.clientHeight,enabled=document.getElementById('labelsToggle').checked;
   const occupied=[];let visible=0;
   for(const [index,t] of tags.entries()){
    if(t.focused&&active)t.center.copy(active.center);
    vector.copy(t.center);body.localToWorld(vector).project(camera);
-   const show=enabled&&(!active||t.focused)&&index<(display?6:3)&&vector.z>-1&&vector.z<1&&Math.abs(vector.x)<1&&Math.abs(vector.y)<1;
+   const show=enabled&&(!active||t.focused)&&index<3&&vector.z>-1&&vector.z<1&&Math.abs(vector.x)<1&&Math.abs(vector.y)<1;
    t.label.style.visibility=show?'visible':'hidden';t.label.tabIndex=show?0:-1;t.leader.style.visibility=t.dot.style.visibility=show?'visible':'hidden';
    if(!show)continue;
-   const mirrored=display&&host.classList.contains('mirror-output');
-   const anchor={x:((mirrored?-vector.x:vector.x)*.5+.5)*width,y:(-vector.y*.5+.5)*height};
+   const anchor={x:(vector.x*.5+.5)*width,y:(-vector.y*.5+.5)*height};
    const rect=placeTag(anchor,t.label.offsetWidth,t.label.offsetHeight,{width,height},occupied,index%2?-1:1);
    // Favor a readable subset over overlapping names on a smaller screen.
    if(rect.overlap&&!t.focused){t.label.style.visibility=t.leader.style.visibility=t.dot.style.visibility='hidden';t.label.tabIndex=-1;continue;}

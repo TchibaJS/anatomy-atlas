@@ -159,7 +159,6 @@ export function createFocus({body,layers,camera,controls,canvas,host,getLayer,ca
   function pick(event){
     const rect=canvas.getBoundingClientRect();
     pointer.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);
-    if(document.body.classList.contains('display-mode')&&host.classList.contains('mirror-output'))pointer.x*=-1;
     raycaster.setFromCamera(pointer,camera);
     const hits=raycaster.intersectObjects(currentRecords().filter(r=>!r.mesh.userData.outerCovering||selectedMeshes.has(r.mesh)).map(r=>r.mesh),false);
     return (active?hits.find(hit=>selectedMeshes.has(hit.object))||hits[0]:hits[0])?.object;

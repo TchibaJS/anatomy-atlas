@@ -5,12 +5,13 @@ import {createDisplay} from 'forma/display.js';
 import {createKnowledge} from 'forma/knowledge.js';
 import {createAnnotations} from 'forma/annotations.js';
 import {createOnboarding} from 'forma/onboarding.js';
-import {displayRenderSize} from 'forma/viewport.js';
+import {createPanels} from 'forma/panels.js';
 
 import {parts} from 'forma/parts.js';
 import {modelLibrary,tissueIndex,loadChoice,instantiate} from 'forma/assets.js';
 import {getLanguage,t,setLanguage,translateStatic,localizedModel} from 'forma/i18n.js';
 const $=id=>document.getElementById(id),host=$('canvasHost');
+createPanels();
 const systems=[
  {title:'Skeleton',icon:'◇',description:'Explore the supplied bones and dental structures, with their original surface detail.'},
  {title:'Muscles',icon:'⌁',description:'Named muscles from the supplied limb models. Select a structure to examine it closely.'},
@@ -100,12 +101,11 @@ function setLayer(index){
  const position=available.indexOf(index);$('layerSlider').max=available.length-1;$('layerSlider').value=position;$('layerSlider').disabled=available.length===1;$('layerSlider').setAttribute('aria-valuetext',t(systemNameKeys[index]));$('layerSlider').style.background=`linear-gradient(to right,#bbce91 ${position/Math.max(1,available.length-1)*100}%,#48634c 0%)`;
  document.querySelector('.range-ticks').innerHTML=available.map(()=>'<i></i>').join('');
  host.dataset.layer=String(index);refreshLabels();
- if(changed&&display.enabled)frameView();
 }
 $('layerSlider').addEventListener('input',e=>setLayer(available[Number(e.target.value)]));
 function frameView(){
  body.updateMatrixWorld(true);const box=new THREE.Box3(),inverse=body.matrixWorld.clone().invert();
- const indices=display.enabled&&selected!==7?[selected]:[0,1,2,3,4,5,6];
+ const indices=[0,1,2,3,4,5,6];
  for(const i of indices)layers[i].traverse(mesh=>{if(!mesh.isMesh)return;mesh.geometry.computeBoundingBox();box.union(mesh.geometry.boundingBox.clone().applyMatrix4(inverse.clone().multiply(mesh.matrixWorld)));});
  if(!box.isEmpty())focus.frame(box,{local:true});
 }
@@ -148,21 +148,25 @@ controls.addEventListener('start',()=>interacting=true);controls.addEventListene
 function zoom(factor){focus.cancelMotion();const offset=camera.position.clone().sub(controls.target);offset.setLength(THREE.MathUtils.clamp(offset.length()*factor,.08,controls.maxDistance));camera.position.copy(controls.target).add(offset);controls.update();}
 $('zoomIn').onclick=()=>zoom(.85);$('zoomOut').onclick=()=>zoom(1.18);$('resetView').onclick=()=>{focus.clear(false);frameView();};
 $('aboutButton').onclick=()=>$('aboutDialog').showModal();for(const id of ['closeDialog','exploreButton'])$(id).onclick=()=>$('aboutDialog').close();
-const display=createDisplay({renderer,host,resize,reframe:()=>{focus.clear(false);frameView();},onLayer:setLayer,onRotation:()=>{rotating=!rotating;rotationUI();}});
+createDisplay({resize});
 function resize(){
  const w=host.clientWidth,h=host.clientHeight;
  if(!w||!h)return;
- renderer.setPixelRatio(display.enabled?1:Math.min(window.devicePixelRatio,2));
+ renderer.setPixelRatio(1);
  const limit=renderer.getContext().getParameter(renderer.getContext().MAX_RENDERBUFFER_SIZE);
- const size=display.enabled?displayRenderSize(w,h,limit):{width:w,height:h};
+ const nativeScale=Math.min(window.devicePixelRatio||1,2);
+ const maxSide=Math.min(3840,limit);
+ const targetScale=Math.min(limit/Math.max(w,h,1),Math.max(nativeScale,Math.min(3,maxSide/Math.max(w,h,1))));
+ const size={width:Math.max(1,Math.round(w*targetScale)),height:Math.max(1,Math.round(h*targetScale))};
  const {width,height}=size;
- renderer.setSize(width,height,!display.enabled);
- renderer.setClearColor(display.enabled?0xffffff:0xf4f5ef,display.enabled?1:0);
- floor.visible=!display.enabled;
+ renderer.setSize(width,height,false);
+ renderer.domElement.style.width=`${w}px`;
+ renderer.domElement.style.height=`${h}px`;
+ renderer.setClearColor(0xf4f5ef,0);
+ floor.visible=true;
  const changed=Math.abs(camera.aspect-w/h)>.0001;
  camera.aspect=w/h;camera.updateProjectionMatrix();
  host.dataset.renderWidth=String(renderer.domElement.width);host.dataset.renderHeight=String(renderer.domElement.height);
- display.status(renderer.domElement.width,renderer.domElement.height);
  host.dataset.viewportAspect=String(camera.aspect);
  if(changed)focus.refit();
 }

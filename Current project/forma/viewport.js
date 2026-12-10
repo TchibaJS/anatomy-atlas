@@ -1,9 +1,3 @@
-// Preserve the physical viewport's aspect ratio at a UHD drawing resolution.
-export function displayRenderSize(width,height,limit=16384){
- const scale=Math.min(3840,limit)/Math.max(width,height,1);
- return {width:Math.max(1,Math.round(width*scale)),height:Math.max(1,Math.round(height*scale))};
-}
-
 // The entire box can rotate around the vertical axis. Fit its enclosing cylinder
 // against all four perspective planes, including tilted viewing directions.
 export function rotatingFitDistance(size,axes,aspect,fov,padding=1.1){

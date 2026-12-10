@@ -5,6 +5,7 @@ export function createOnboarding(){
   const launch=$('welcomeDialog'),tour=$('atlasTour'),spotlight=$('tourSpotlight');
   const steps=[
     {target:'#uiLanguage',title:'guide.language.title',body:'guide.language.body'},
+    {target:'#toggleHeader',title:'guide.collapse.title',body:'guide.collapse.body'},
     {target:'#headerFullscreen',title:'guide.fullscreen.title',body:'guide.fullscreen.body'},
     {target:'#modelSelect',title:'guide.models.title',body:'guide.models.body'},
     {target:'#anatomySidePicker',title:'guide.anatomy.title',body:'guide.anatomy.body'},
@@ -19,8 +20,6 @@ export function createOnboarding(){
     {target:'#knowledgeButton',title:'guide.library.title',body:'guide.library.body'},
     {target:'.quiz-teaser',title:'guide.study.title',body:'guide.study.body'},
     {target:'#quizButton',title:'guide.quiz.title',body:'guide.quiz.body'},
-    {target:'#displayButton',title:'guide.display.title',body:'guide.display.body'},
-    {target:'#displayButton',title:'guide.displayControls.title',body:'guide.displayControls.body'},
     {target:'#aboutButton',title:'guide.about.title',body:'guide.about.body'}
   ];
   let index=-1,resizeObserver=null;
@@ -42,6 +41,7 @@ export function createOnboarding(){
   }
   function render(){
     const step=steps[index];
+    window.formaOpenPanelFor?.(document.querySelector(step.target));
     $('tourStep').textContent=t('guide.progress').replace('{current}',index+1).replace('{total}',steps.length);
     $('tourTitle').textContent=t(step.title);
     $('tourDescription').textContent=t(step.body);
