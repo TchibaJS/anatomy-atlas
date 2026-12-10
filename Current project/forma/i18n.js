@@ -78,6 +78,72 @@ en['model.incompleteNote']='Some models may not be full/completed at this time.'
 fr['model.incompleteNote']='Certains modèles peuvent ne pas être complets pour le moment.';
 Object.assign(en,{'quiz.activeTitle':'QUIZ MODE ACTIVE','quiz.instruction':'Select a structure to identify it.','quiz.flashcard':'Download PDF flashcard','quiz.flashcard.title':'Flashcard','quiz.flashcard.turn':'Turn over for the correct answer','quiz.flashcard.visualUnavailable':'3D image unavailable'});
 Object.assign(fr,{'quiz.activeTitle':'MODE QUIZ ACTIF','quiz.instruction':'Sélectionnez une structure pour l’identifier.','quiz.flashcard':'Télécharger la carte mémoire en PDF','quiz.flashcard.title':'Carte mémoire','quiz.flashcard.turn':'Retournez la carte pour voir la bonne réponse','quiz.flashcard.visualUnavailable':'Image 3D indisponible'});
+Object.assign(en,{'display.enterFullscreen':'Enter full screen','display.leaveFullscreen':'Exit full screen'});
+Object.assign(fr,{'display.enterFullscreen':'Passer en plein écran','display.leaveFullscreen':'Quitter le plein écran'});
+en['quiz.start']='Quiz';
+fr['quiz.start']='Quiz';
+Object.assign(en,{
+  'welcome.guidedNote':'See the models, layers, Exploring panel, information bank, study tools, and display controls.',
+  'guide.language.title':'Choose a language',
+  'guide.language.body':'Switch between English and French here. Names and instructions throughout the atlas, including the information bank, quiz, and UHD view, follow this choice. Narrator voices are selected separately.',
+  'guide.fullscreen.title':'Fill the screen',
+  'guide.fullscreen.body':'Use this icon in the top bar to enter or leave browser full screen. It works in the normal atlas and UHD display; the atlas controls stay available.',
+  'guide.models.body':'Model library changes the 3D source: choose the body atlas or a specialized brain, organ, limb, hand, or skull model. The text below names the selected model and warns when its supplied anatomy is incomplete.',
+  'guide.anatomy.body':'In the body atlas, Male and Female show one anatomy model at a time. The selected anatomy applies to its layers and overview. Some female structures were not supplied, so some layers have gaps.',
+  'guide.layers.body':'Choose skeleton, muscles, nerves, blood vessels, connective tissue, brain, organs, or the combined body overview. The vertical slider moves through the available layers. Unavailable layers cannot be selected.',
+  'guide.exploring.title':'Read the Exploring panel',
+  'guide.exploring.body':'This panel describes the layer you are viewing. The symbol, name, and paragraph identify the system; 01 / 08 shows its place among eight views. VIEW counts selectable 3D meshes, while MODEL identifies the imported source. The count is not a count of unique body parts.',
+  'guide.exploringOptions.title':'Show labels and a reference',
+  'guide.exploringOptions.body':'Structure labels shows or hides the floating names you can select on the model. Skeletal reference adds faint bones behind other layers to help you orient yourself. Neither switch changes the active anatomical layer.',
+  'guide.exploringFind.title':'Find a body part',
+  'guide.exploringFind.body':'Search narrows the list below it. Choose a part from that list to select and zoom to it. The choices depend on the current model and layer.',
+  'guide.viewer.body':'Drag to orbit the 3D model; scroll or pinch to zoom. Click a visible structure or a floating tag to focus on it. The small status above the model shows whether automatic rotation is active and the current angle.',
+  'guide.focus.title':'Inspect a selected structure',
+  'guide.focus.body':'After you select a part, its panel shows the name and location, what it does, and how it connects. Open its anatomy reference, choose another part, or return to the overview. More information & audio opens the information bank for that part.',
+  'guide.controls.body':'Pause or resume automatic rotation, zoom in or out, and reset the view with these controls. You can also drag and scroll directly on the model. Full screen is in the top bar.',
+  'guide.bank.body':'Information bank opens along the bottom while the 3D model stays visible. Search by structure name or region, filter by tissue or system, and select a result. The right side gives its name, tissue, location, model, coverage, function, connections, study guidance, original source label, and reference link. Some descriptions are general tissue overviews.',
+  'guide.library.title':'Listen and locate in 3D',
+  'guide.library.body':'In the information bank, choose a narrator voice and speed, then Listen, Pause, or Stop. The voices come from the browser or device. Locate & zoom in 3D focuses the selected record in the model; Close returns you to the atlas.',
+  'guide.study.title':'Open Study Mode or replay the guide',
+  'guide.study.body':'The separate Study Mode card starts the quiz. Its How to use this atlas link reopens this guide whenever you want to review the controls.',
+  'guide.quiz.body':'In Quiz mode, click a structure and type its name. Check answer shows whether you were correct, the full answer, and your score. A missed answer can be downloaded as a PDF flashcard. Close the question to keep quizzing; use Exit quiz to leave the mode. Floating answer labels stay hidden.',
+  'guide.display.body':'UHD display gives the model and anatomical layers more room on a large screen. The same selected anatomy and language carry over. Use Information bank or Quiz mode from the compact top bar, then Exit UHD to return.',
+  'guide.displayControls.title':'Use the UHD display controls',
+  'guide.displayControls.body':'Move the pointer or press H to reveal the lower controls. Show part names, mirror the image, enter browser full screen, or exit UHD there. The top-bar icon also toggles full screen. Keys 1–8 switch layers, Space pauses rotation, F toggles full screen, and D exits UHD.',
+  'guide.about.title':'Check sources and limitations',
+  'guide.about.body':'About explains the model sources, attribution and licenses, and the limits of this educational preview. The supplied models and descriptions are not a clinical reference.'
+});
+Object.assign(fr,{
+  'welcome.guidedNote':'Découvrez les modèles, les couches, le panneau Exploration, la banque d’informations, les outils d’étude et les commandes d’affichage.',
+  'guide.language.title':'Choisir une langue',
+  'guide.language.body':'Passez de l’anglais au français ici. Les noms et consignes de l’atlas, de la banque d’informations, du quiz et de la vue UHD suivent ce choix. La voix du narrateur se choisit séparément.',
+  'guide.fullscreen.title':'Remplir l’écran',
+  'guide.fullscreen.body':'Utilisez cette icône dans la barre supérieure pour activer ou quitter le plein écran du navigateur. Elle fonctionne dans l’atlas normal et en UHD; les commandes de l’atlas restent accessibles.',
+  'guide.models.body':'La bibliothèque de modèles change la source 3D : atlas du corps ou modèle spécialisé du cerveau, des organes, des membres, de la main ou du crâne. Le texte sous la liste précise le modèle et signale les structures manquantes.',
+  'guide.anatomy.body':'Dans l’atlas corporel, Homme et Femme affichent un seul modèle à la fois. Le choix s’applique aux couches et à la vue d’ensemble. Certains éléments féminins n’étaient pas fournis; des couches restent incomplètes.',
+  'guide.layers.body':'Choisissez le squelette, les muscles, les nerfs, les vaisseaux sanguins, le tissu conjonctif, le cerveau, les organes ou la vue d’ensemble. Le curseur vertical parcourt les couches disponibles. Les autres ne peuvent pas être sélectionnées.',
+  'guide.exploring.title':'Lire le panneau Exploration',
+  'guide.exploring.body':'Ce panneau décrit la couche affichée. Le symbole, le nom et le texte indiquent le système; 01 / 08 donne sa place parmi huit vues. VUE indique le nombre de maillages 3D sélectionnables et MODÈLE la source importée. Ce nombre ne correspond pas aux parties anatomiques uniques.',
+  'guide.exploringOptions.title':'Afficher les étiquettes et le repère',
+  'guide.exploringOptions.body':'Étiquettes anatomiques affiche ou masque les noms flottants que vous pouvez sélectionner. Référence squelettique ajoute des os pâles derrière les autres couches pour vous orienter. Aucun de ces réglages ne change la couche active.',
+  'guide.exploringFind.title':'Trouver une partie du corps',
+  'guide.exploringFind.body':'La recherche réduit la liste située dessous. Choisissez une partie dans cette liste pour la sélectionner et zoomer dessus. Les choix dépendent du modèle et de la couche affichés.',
+  'guide.viewer.body':'Faites glisser pour faire pivoter le modèle 3D; faites défiler ou pincez pour zoomer. Sélectionnez une structure visible ou une étiquette flottante. Le petit indicateur au-dessus du modèle montre si la rotation automatique est active et l’angle actuel.',
+  'guide.focus.title':'Examiner une structure sélectionnée',
+  'guide.focus.body':'Après la sélection, son panneau affiche le nom, l’emplacement, la fonction et les connexions. Ouvrez la référence anatomique, choisissez une autre partie ou revenez à la vue d’ensemble. Plus d’informations et audio ouvre sa fiche dans la banque.',
+  'guide.controls.body':'Utilisez ces commandes pour mettre la rotation automatique en pause ou la relancer, zoomer et réinitialiser la vue. Vous pouvez aussi faire glisser et défiler sur le modèle. Le plein écran se trouve dans la barre supérieure.',
+  'guide.bank.body':'La banque d’informations s’ouvre en bas et laisse le modèle 3D visible. Cherchez un nom ou une région, filtrez par tissu ou système, puis choisissez un résultat. À droite figurent le nom, le tissu, l’emplacement, le modèle, la portée de la fiche, la fonction, les connexions, un conseil d’étude, le nom d’origine et la référence. Certaines descriptions sont des aperçus généraux.',
+  'guide.library.title':'Écouter et repérer en 3D',
+  'guide.library.body':'Dans la banque, choisissez la voix et la vitesse, puis utilisez Écouter, Pause ou Arrêter. Les voix proviennent du navigateur ou de l’appareil. Repérer et zoomer en 3D centre la structure choisie; Fermer vous ramène à l’atlas.',
+  'guide.study.title':'Ouvrir le mode étude ou revoir le guide',
+  'guide.study.body':'La carte Mode étude lance le quiz. Son lien Comment utiliser cet atlas rouvre ce guide quand vous souhaitez revoir les commandes.',
+  'guide.quiz.body':'En mode quiz, sélectionnez une structure et saisissez son nom. Vérifier la réponse indique si elle est correcte, affiche le nom complet et votre score. Une erreur peut être téléchargée en carte mémoire PDF. Fermez la question pour continuer; utilisez Quitter le quiz pour sortir du mode. Les étiquettes révélant les réponses restent masquées.',
+  'guide.display.body':'L’affichage UHD donne plus de place au modèle et aux couches sur un grand écran. L’anatomie et la langue choisies restent les mêmes. La barre supérieure compacte donne accès à la banque et au quiz; Quitter UHD ramène à l’atlas.',
+  'guide.displayControls.title':'Utiliser les commandes UHD',
+  'guide.displayControls.body':'Déplacez le pointeur ou appuyez sur H pour afficher les commandes du bas : noms des parties, miroir, plein écran et sortie UHD. L’icône de la barre supérieure bascule aussi le plein écran. Les touches 1 à 8 changent de couche, Espace met la rotation en pause, F bascule le plein écran et D quitte UHD.',
+  'guide.about.title':'Consulter les sources et les limites',
+  'guide.about.body':'À propos présente les sources des modèles, les crédits, les licences et les limites de cet aperçu éducatif. Les modèles et descriptions fournis ne constituent pas une référence clinique.'
+});
 export function getLanguage(){try{return localStorage.getItem('forma-ui-language')==='fr'?'fr':'en';}catch{return 'en';}}
 export function t(key){return getLanguage()==='fr'?(fr[key]||en[key]||key):(en[key]||key);}
 export function translateStatic(root=document){

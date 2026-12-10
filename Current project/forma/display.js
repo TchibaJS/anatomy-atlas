@@ -1,7 +1,10 @@
+import {t} from 'forma/i18n.js';
+
 export function createDisplay({renderer,host,resize,reframe,onLayer,onRotation}){
  const button=document.getElementById('displayButton');
  const tray=document.getElementById('displayControls');
  const status=document.getElementById('displayStatus');
+ const headerFullscreen=document.getElementById('headerFullscreen');
  let enabled=false,timer;
  function reveal(){
   if(!enabled)return;
@@ -24,10 +27,20 @@ export function createDisplay({renderer,host,resize,reframe,onLayer,onRotation})
   try{
    if(document.fullscreenElement)await document.exitFullscreen();
    else await document.documentElement.requestFullscreen();
-  }catch(error){status.textContent='Use your browser full-screen control to fill the display.';}
+  }catch(error){status.textContent=t('display.status');}
  }
  document.getElementById('fullscreenDisplay').addEventListener('click',fullscreen);
- document.getElementById('fitDisplay').addEventListener('click',reframe);
+ headerFullscreen.addEventListener('click',fullscreen);
+ function updateFullscreenLabel(){
+  const active=Boolean(document.fullscreenElement);
+  const label=t(active?'display.leaveFullscreen':'display.enterFullscreen');
+  headerFullscreen.setAttribute('aria-pressed',String(active));
+  headerFullscreen.setAttribute('aria-label',label);
+  headerFullscreen.title=label;
+ }
+ document.addEventListener('fullscreenchange',()=>{updateFullscreenLabel();resize();});
+ window.addEventListener('forma:languagechange',updateFullscreenLabel);
+ updateFullscreenLabel();
  document.getElementById('displayLabels').addEventListener('change',event=>{document.getElementById('labelsToggle').checked=event.target.checked;});
  document.getElementById('labelsToggle').addEventListener('change',event=>{document.getElementById('displayLabels').checked=event.target.checked;});
  document.getElementById('mirrorDisplay').addEventListener('change',event=>host.classList.toggle('mirror-output',event.target.checked));
