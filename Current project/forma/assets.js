@@ -33,6 +33,7 @@ export const modelLibrary=[
   ,{id:'female-reference',name:'HuBMAP female reference anatomy',subtitle:'Female reference organs and tissue systems',region:'Female reference anatomy · HuBMAP / Visible Human Female',hidden:true}
   ,{id:'female-supplement',name:'Visible Human Female skeleton and lower-limb tissues',subtitle:'Female skeleton and supplied limb tissues',region:'Visible Human Female · complete skeleton and supplied soft tissues',hidden:true}
   ,{id:'female-bones-right',name:'Visible Human Female right-side bones',subtitle:'BoneHub Visible Human Female · right-side skeleton',region:'Visible Human Female · right-side skeleton',hidden:true}
+  ,{id:'male-mirror',name:'Male body atlas · mirrored left structures',subtitle:'Left-side visual reconstruction',region:'Mirrored left side of the supplied male anatomy',hidden:true}
 
 ];
 
@@ -104,7 +105,7 @@ const specific=[
 
 ];
 
-const readable=name=>name.replace(/\.\d{3}$/,'').replace(/\.r$/i,' (right)').replace(/\.l$/i,' (left)').replaceAll('_',' ');
+const readable=name=>name.replace(/\.\d{3}$/,'').replace(/\.r\.?$/i,' (right)').replace(/\.l\.?$/i,' (left)').replaceAll('_',' ');
 
 export function describe(meta,model){
 
@@ -112,11 +113,12 @@ export function describe(meta,model){
 
   const fact=specific.find(([pattern])=>pattern.test(meta.name)&&(!/ventricle$|atrium$/i.test(meta.name)||meta.tissue==='organs'));
 
-  parts[meta.id]={name:readable(meta.name),location:meta.region||model.region,description:fact?.[1]||fallback[0],connection:fact?.[2]||fallback[1],
+  const mirrored=Boolean(meta.mirroredFrom);
+  parts[meta.id]={name:readable(meta.name),location:meta.region||model.region,description:(fact?.[1]||fallback[0])+(mirrored?' This left-side surface is mirrored from the supplied right-side model and is an approximate visual reference.':''),connection:fact?.[2]||fallback[1],
 
     source:fallback[2],sourceLabel:fallback[2].includes('cancer.gov')?'NCI anatomy reference':'Cleveland Clinic reference',
 
-    modelLabel:model.name,originalName:meta.name,qualityLabel:'Imported model',tissue:tissueNames[meta.tissue],triangles:meta.triangles,coverage:fact?'Structure-specific overview':'General tissue overview',study:'Identify its shape, then compare its position with adjacent structures. Rotate the model and switch layers to see relationships that a single viewpoint can hide.'};
+    modelLabel:model.name,originalName:meta.name,qualityLabel:mirrored?'Mirrored approximation':'Imported model',tissue:tissueNames[meta.tissue],triangles:meta.triangles,coverage:mirrored?'Mirrored approximation':fact?'Structure-specific overview':'General tissue overview',study:'Identify its shape, then compare its position with adjacent structures. Rotate the model and switch layers to see relationships that a single viewpoint can hide.'};
   return parts[meta.id];
 
 }
@@ -233,6 +235,33 @@ export async function loadChoice(id,progress,side='male'){
   }
 
   records=records.filter(r=>!r.meta.geometryKey||geometryChoices.get(r.meta.geometryKey)===r.meta.id).map(record=>({...record,halfSide:'male'}));
+
+  // The supplied male limbs are mostly right sided (negative X). Reflect only
+  // lateral structures: the brain, organs and structures crossing the midline
+  // must retain their original anatomy.
+  const lateralTissues=new Set(['bones','muscles','nerves','arteries','veins','connective']);
+  const reflection=new THREE.Matrix4().makeScale(-1,1,1);
+  const mirrorModel=modelLibrary.find(model=>model.id==='male-mirror');
+  const mirrors=[];
+  for(const record of records){
+    const {meta,source,mesh,matrix}=record;
+    if(!lateralTissues.has(meta.tissue))continue;
+    const name=meta.name.replace(/[\u200b-\u200d\ufeff]/g,'').trim();
+    if(/(?:\.l\.?|\bleft)\s*$/i.test(name))continue;
+    mesh.geometry.computeBoundingBox();
+    const box=mesh.geometry.boundingBox.clone().applyMatrix4(matrix);
+    const explicitRight=/(?:\.r\.?|\bright)\s*$/i.test(name);
+    const offMidline=box.min.x<-.04&&(explicitRight?box.max.x<.025:box.max.x<-.025);
+    const suppliedRight=source.id==='hand'||source.id==='upper-limb'||source.id==='lower-limb'||source.id==='overview-skeleton';
+    if(!offMidline||(!explicitRight&&!suppliedRight))continue;
+    const leftName=explicitRight?name.replace(/\.r\.?\s*$/i,'.l').replace(/\bright\s*$/i,'left'):name+'.l';
+    const leftMeta={...meta,id:'male-mirror--'+meta.id,name:leftName,canonical:meta.canonical+'.left',region:'Mirrored left side of the supplied male anatomy',mirroredFrom:meta.id};
+    describe(leftMeta,mirrorModel);
+    mirrors.push({...record,meta:leftMeta,matrix:reflection.clone().multiply(matrix)});
+  }
+  window.FORMA_MALE_MIRRORS=mirrors.map(record=>record.meta);
+  window.dispatchEvent(new CustomEvent('forma:male-mirrors-ready',{detail:window.FORMA_MALE_MIRRORS}));
+  records.push(...mirrors);
 
   return {records,sourceCount:6};
 

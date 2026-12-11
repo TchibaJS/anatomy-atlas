@@ -63,7 +63,7 @@ const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.6,2.8),new THREE.MeshBasic
 
 let selected=0,choice='atlas',available=[0],loadingToken=0,anatomySide='male',language=getLanguage();
 const partialModels=new Set(['atlas','body-overview','overview-skeleton','z-organs','upper-limb','lower-limb','hand']);
-function refreshCoverageNote(){const note=$('modelCoverageNote');note.hidden=!partialModels.has(choice);note.textContent=t('model.incompleteNote');}
+function refreshCoverageNote(){const note=$('modelCoverageNote');note.hidden=!partialModels.has(choice);note.textContent=(choice==='atlas'||choice==='body-overview')&&anatomySide==='male'?(language==='fr'?'Les structures gauches des os, muscles, nerfs, vaisseaux et tissus conjonctifs sont des reconstructions miroir approximatives du côté droit fourni. Certains modèles demeurent incomplets.':'Left-side bones, muscles, nerves, vessels, and connective tissues are approximate mirrored reconstructions of the supplied right side. Some models remain incomplete.'):t('model.incompleteNote');}
 let rotating=!matchMedia('(prefers-reduced-motion: reduce)').matches,interacting=false;
 const weights=systems.map(()=>0),retired=[];
 
@@ -136,7 +136,7 @@ async function chooseModel(id){
 }
 $('modelSelect').onchange=e=>chooseModel(e.target.value);
 function anatomySideText(){return anatomySide==='female'?(language==='fr'?'Anatomie féminine':'Female anatomy'):(language==='fr'?'Anatomie masculine':'Male anatomy');}
-function anatomyScopeText(){return anatomySide==='female'?(language==='fr'?'Structures féminines fournies : squelette, organes, vaisseaux, nerfs, cerveau et muscles disponibles.':'Supplied female structures: skeleton, organs, vessels, nerves, brain, and available muscles.'):(language==='fr'?'Modèle masculin affiché seul.':'Male model shown by itself.');}
+function anatomyScopeText(){return anatomySide==='female'?(language==='fr'?'Structures féminines fournies : squelette, organes, vaisseaux, nerfs, cerveau et muscles disponibles.':'Supplied female structures: skeleton, organs, vessels, nerves, brain, and available muscles.'):(language==='fr'?'Anatomie masculine avec structures gauches reconstruites en miroir.':'Male anatomy with mirrored left-side structures.');}
 function refreshAnatomySideButtons(){for(const button of document.querySelectorAll('[data-anatomy-side]')){const side=button.dataset.anatomySide;button.textContent=language==='fr'?(side==='female'?'Femme':'Homme'):(side==='female'?'Female':'Male');button.classList.toggle('active',side===anatomySide);button.setAttribute('aria-pressed',String(side===anatomySide));}}
 document.querySelectorAll('[data-anatomy-side]').forEach(button=>button.addEventListener('click',()=>{const next=button.dataset.anatomySide;if(anatomySide===next)return;anatomySide=next;chooseModel(choice==='body-overview'?'body-overview':'atlas');}));
 function rotationUI(){$('rotationButton').textContent=rotating?'Ⅱ':'▷';$('rotationButton').setAttribute('aria-label',t(rotating?'viewer.pause':'viewer.resume'));$('rotationStatus').textContent=t(rotating?'rotation.live':'rotation.paused');}
@@ -185,9 +185,9 @@ function animate(now){
 }
 let bankFocusToken=0;
 createKnowledge({showPart:async(model,layer,id)=>{
- const token=++bankFocusToken,isFemale=model.startsWith('female-'),target=isFemale?'atlas':model;
- const sideChanged=isFemale&&anatomySide!=='female';
- if(sideChanged)anatomySide='female';
+ const token=++bankFocusToken,isFemale=model.startsWith('female-'),isMaleMirror=model==='male-mirror',target=isFemale||isMaleMirror?'atlas':model;
+ const sideChanged=(isFemale&&anatomySide!=='female')||(isMaleMirror&&anatomySide!=='male');
+ if(sideChanged)anatomySide=isFemale?'female':'male';
  if(sideChanged||choice!==target)await chooseModel(target);
  if(token!==bankFocusToken)return;
  if(host.dataset.error)throw Error(host.dataset.error);
